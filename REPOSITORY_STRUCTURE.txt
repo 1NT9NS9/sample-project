@@ -1,0 +1,113 @@
+Short conclusion
+================
+
+Use a thin, verifiable harness for Codex-first development:
+
+- AGENTS.md is the short routing file for coding agents.
+- docs/ is the source of truth for product, architecture, quality, and plans.
+- scripts/ and CI make repository rules executable.
+- .codex/ contains project-level Codex templates and notes.
+- .github/ contains GitHub-native instructions and checks.
+
+The goal is not more documents. The goal is a repository that gives an agent
+clear context, fast feedback, and small enough rules to keep current.
+
+
+Recommended structure
+=====================
+
+.
+|-- AGENTS.md
+|-- ARCHITECTURE.md
+|-- README.md
+|-- REPOSITORY_STRUCTURE.txt
+|-- .gitignore
+|-- .codex/
+|   |-- README.md
+|   `-- config.example.toml
+|-- .agents/
+|   `-- skills/
+|       `-- README.md
+|-- .github/
+|   |-- copilot-instructions.md
+|   `-- workflows/
+|       `-- ci.yml
+|-- docs/
+|   |-- README.md
+|   |-- product/
+|   |   `-- requirements.md
+|   |-- architecture/
+|   |   |-- boundaries.md
+|   |   `-- decisions/
+|   |       `-- 0001-agent-first-repository-harness.md
+|   |-- engineering/
+|   |   |-- code-review.md
+|   |   |-- quality.md
+|   |   |-- security.md
+|   |   `-- testing.md
+|   |-- plans/
+|   |   |-- README.md
+|   |   |-- active/
+|   |   |   `-- .gitkeep
+|   |   `-- completed/
+|   |       `-- .gitkeep
+|   `-- references/
+|       `-- README.md
+|-- scripts/
+|   `-- verify-repo.ps1
+|-- src/
+|   `-- README.md
+`-- tests/
+    `-- README.md
+
+
+Why this structure
+==================
+
+AGENTS.md
+---------
+Keep it short. It should tell Codex where to look, which commands to run, and
+what "done" means. Avoid copying full architecture or product documents into it.
+
+docs/
+-----
+Keep long-lived knowledge here:
+
+- product requirements
+- architecture boundaries
+- decision records
+- engineering standards
+- active and completed execution plans
+- dated references and research notes
+
+scripts/
+--------
+Put executable checks here. If a rule matters, prefer a script, linter, or CI
+check over a prose-only instruction.
+
+.codex/
+-------
+Store project-level Codex guidance and examples. Keep machine-specific secrets,
+tokens, and private user settings out of the repository.
+
+.github/
+--------
+Store GitHub-native instructions and CI. GitHub tooling should point back to
+AGENTS.md instead of duplicating every rule.
+
+src/ and tests/
+---------------
+These are placeholders until a stack is selected. Once the stack is chosen,
+replace the placeholder notes with real code, tests, and stack-specific checks.
+
+
+Adoption rule
+=============
+
+Start small. Add new process only when it prevents a repeated failure:
+
+1. Repeated agent confusion -> update AGENTS.md or docs index.
+2. Repeated implementation bug -> add a test.
+3. Repeated architectural drift -> add or update a boundary rule.
+4. Repeated manual review comment -> add a script, lint rule, or checklist item.
+5. Repeated workflow -> turn it into a Codex skill later.

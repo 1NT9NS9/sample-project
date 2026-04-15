@@ -1,0 +1,13 @@
+# Example Codex configuration for this project.
+# Review against your installed Codex version before copying into a real user
+# config file. Keep secrets and private machine paths out of the repository.
+
+model = "gpt-5.4"
+model_reasoning_effort = "medium"
+
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+writable_roots = ["."]
+network_access = false

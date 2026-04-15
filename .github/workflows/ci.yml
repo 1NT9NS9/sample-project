@@ -1,0 +1,21 @@
+name: Repository Harness
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  verify:
+    name: Verify repository harness
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run harness checks
+        shell: pwsh
+        run: ./scripts/verify-repo.ps1 -Strict
